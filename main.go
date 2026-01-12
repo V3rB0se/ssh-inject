@@ -1,7 +1,16 @@
 package main
 
-import "fmt"
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strings"
+)
 
 func main() {
-	fmt.Println("ssh-inject")
+	reader := bufio.NewReader(os.Stdin)
+	fmt.Print("Server IP: ")
+	host, _ := reader.ReadString('\n')
+	host = strings.TrimSpace(host)
+	fmt.Printf("Target: %s\n", host)
 }
