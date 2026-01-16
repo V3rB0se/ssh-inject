@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net"
 	"os"
+	"path/filepath"
 	"strings"
 	"time"
 
@@ -27,6 +28,9 @@ func main() {
 	pass, _ := term.ReadPassword(int(os.Stdin.Fd()))
 	fmt.Println()
 
+	home, _ := os.UserHomeDir()
+	pubKey, _ := os.ReadFile(filepath.Join(home, ".ssh", "id_rsa.pub"))
+
 	config := &ssh.ClientConfig{
 		User: user,
 		Auth: []ssh.AuthMethod{ssh.Password(string(pass))},
@@ -40,5 +44,11 @@ func main() {
 		return
 	}
 	defer client.Close()
-	fmt.Println("Connected!")
+
+	session, _ := client.NewSession()
+	defer session.Close()
+
+	cmd := fmt.Sprintf("mkdir -p ~/.ssh && echo '%s' >> ~/.ssh/authorized_keys", strings.TrimSpace(string(pubKey)))
+	session.Run(cmd)
+	fmt.Println("Key injected!")
 }
