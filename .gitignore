@@ -1,0 +1,18 @@
+# binaries
+ssh-inject
+ssh-inject.exe
+build/
+
+# go stuff
+go.sum
+
+# ide
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# os junk
+.DS_Store
+Thumbs.db
