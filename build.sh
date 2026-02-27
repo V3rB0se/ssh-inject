@@ -37,6 +37,7 @@ build_all() {
     platforms=(
         "linux/amd64"
         "linux/arm64"
+        "linux/arm"
         "darwin/amd64"
         "darwin/arm64"
         "windows/amd64"
@@ -53,7 +54,11 @@ build_all() {
         fi
 
         echo -e "${YELLOW}  $GOOS/$GOARCH${NC}"
-        GOOS=$GOOS GOARCH=$GOARCH go build -ldflags "$LDFLAGS" -o "$output" .
+        if [ "$GOARCH" = "arm" ]; then
+            GOOS=$GOOS GOARCH=$GOARCH GOARM=7 go build -ldflags "$LDFLAGS" -o "$output" .
+        else
+            GOOS=$GOOS GOARCH=$GOARCH go build -ldflags "$LDFLAGS" -o "$output" .
+        fi
     done
 
     echo ""

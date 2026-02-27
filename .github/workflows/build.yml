@@ -23,6 +23,9 @@ jobs:
       - name: build linux
         run: GOOS=linux GOARCH=amd64 go build -ldflags "-s -w" -o ssh-inject-linux-amd64 .
 
+      - name: build linux arm (termux)
+        run: GOOS=linux GOARCH=arm GOARM=7 go build -ldflags "-s -w" -o ssh-inject-linux-arm .
+
       - name: build mac
         run: GOOS=darwin GOARCH=amd64 go build -ldflags "-s -w" -o ssh-inject-darwin-amd64 .
 
@@ -38,6 +41,7 @@ jobs:
           name: binaries
           path: |
             ssh-inject-linux-amd64
+            ssh-inject-linux-arm
             ssh-inject-darwin-amd64
             ssh-inject-darwin-arm64
             ssh-inject-windows-amd64.exe

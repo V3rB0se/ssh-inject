@@ -23,6 +23,7 @@ jobs:
         run: |
           GOOS=linux GOARCH=amd64 go build -ldflags "-s -w" -o ssh-inject-linux-amd64 .
           GOOS=linux GOARCH=arm64 go build -ldflags "-s -w" -o ssh-inject-linux-arm64 .
+          GOOS=linux GOARCH=arm GOARM=7 go build -ldflags "-s -w" -o ssh-inject-linux-arm .
           GOOS=darwin GOARCH=amd64 go build -ldflags "-s -w" -o ssh-inject-darwin-amd64 .
           GOOS=darwin GOARCH=arm64 go build -ldflags "-s -w" -o ssh-inject-darwin-arm64 .
           GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -o ssh-inject-windows-amd64.exe .
@@ -45,6 +46,7 @@ jobs:
             |---|---|---|
             | linux | x64 | `ssh-inject-linux-amd64` |
             | linux | arm64 | `ssh-inject-linux-arm64` |
+            | linux / termux | arm (32-bit) | `ssh-inject-linux-arm` |
             | macos | intel | `ssh-inject-darwin-amd64` |
             | macos | apple silicon | `ssh-inject-darwin-arm64` |
             | windows | x64 | `ssh-inject-windows-amd64.exe` |
@@ -61,6 +63,7 @@ jobs:
           files: |
             ssh-inject-linux-amd64
             ssh-inject-linux-arm64
+            ssh-inject-linux-arm
             ssh-inject-darwin-amd64
             ssh-inject-darwin-arm64
             ssh-inject-windows-amd64.exe
